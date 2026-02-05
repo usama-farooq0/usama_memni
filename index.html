@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💜</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Work Sans', sans-serif;
+    background: url("./images/WhatsApp\ Image.jpeg") center / cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .glass-box {
+    background: rgba(255,255,255,0.5);
+    backdrop-filter: blur(12px);
+    border-radius: 22px;
+    padding: 40px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+
+  h1 {
+    color: #7a4bc9;
+    margin-bottom: 30px;
+  }
+
+  .buttons-area {
+    position: relative;
+    height: 100px;
+  }
+
+  .btn-yes {
+    background: #9b6bff;
+    color: #fff;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 50px;
+    font-size: 18px;
+  }
+
+  .btn-no {
+    position: absolute;
+    background: #e0e0e0;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 50px;
+    font-size: 18px;
+    left: 55%;
+    top: 30px;
+    transition: left 0.25s ease, top 0.25s ease;
+    cursor: pointer;
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  img.gif {
+    max-width: 100%;
+    border-radius: 15px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Sounds -->
+<audio id="hoverSound" src="hover.mp3" preload="auto"></audio>
+<audio id="yesSound" src="yes.mp3" preload="auto"></audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <div class="glass-box" id="box">
+    <h1>💜 Will you be my Prime Valentine and a life partner of crime? 💜  </h1>  <p>Choose No If you can!!! 😤</p>
+
+    <div class="buttons-area d-flex justify-content-center align-items-center gap-4">
+      <button class="btn btn-yes" onclick="goYes()">Yes 💖</button>
+      <button class="btn btn-no" id="noBtn">No 💔</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <div class="glass-box">
+    <h1>🎉 Congratulations!🎉</h1>
+    <p class="fs-5">
+        I'm all yours 😌 
+        You seriously Cant escape!!! 💜 
+        jesa bhi hun ab mujhe he choose kerna perega, pakki mohar lag chuki hai ab smajh gai memnu? 😤
+       😌✨
+    </p>
+
+    <img class="gif"
+      src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif">
+
+    <button class="btn btn-yes mt-4" onclick="goHome()">⬅ Home</button>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const box = document.getElementById("box");
+  const hoverSound = document.getElementById("hoverSound");
+  const yesSound = document.getElementById("yesSound");
+
+  noBtn.addEventListener("mouseenter", () => {
+    // 🔒 disable interaction immediately
+    noBtn.style.pointerEvents = "none";
+
+    hoverSound.currentTime = 0;
+    hoverSound.play();
+
+    const maxX = box.clientWidth - noBtn.offsetWidth - 10;
+    const maxY = box.clientHeight - noBtn.offsetHeight - 10;
+
+    const newLeft = Math.random() * maxX;
+    const newTop  = Math.random() * maxY;
+
+    noBtn.style.left = newLeft + "px";
+    noBtn.style.top  = newTop + "px";
+
+    // 🔓 re-enable after movement
+    setTimeout(() => {
+      noBtn.style.pointerEvents = "auto";
+    }, 300);
+  });
+
+  function goYes() {
+    yesSound.play();
+    page1.classList.remove("active");
+    page2.classList.add("active");
+  }
+
+  function goHome() {
+    page2.classList.remove("active");
+    page1.classList.add("active");
+  }
+</script>
+
+</body>
+</html>
